@@ -64,12 +64,13 @@ button svg{width:18px;height:18px;flex:none}
 .btn-main{background:var(--coral);color:#fff;box-shadow:0 5px 0 rgba(23,58,69,.9);font-size:18px;padding:12px 30px}
 .btn-main:hover{background:var(--coral-dark)}
 
-/* boards */
-.boards{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-.board{background:var(--card);border:3px solid var(--ink);border-radius:24px;padding:12px;box-shadow:0 7px 0 rgba(23,58,69,.9),var(--shadow)}
+/* boards：原圖（左）與找碴圖（右）永遠左右並排，方便對照 */
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;width:100%}
+.board{min-width:0;background:var(--card);border:3px solid var(--ink);border-radius:24px;padding:12px;box-shadow:0 7px 0 rgba(23,58,69,.9),var(--shadow)}
 @media(prefers-color-scheme:dark){.board{border-color:#0a1c24;box-shadow:0 7px 0 rgba(0,0,0,.6),var(--shadow)}}
-.board h2{margin:2px 4px 10px;font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px}
-.tag{font-size:12px;font-weight:900;border-radius:999px;padding:3px 11px;color:#fff;background:var(--sky)}
+.board h2{margin:2px 4px 10px;font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px;min-width:0}
+.board h2 span:last-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{flex:none;white-space:nowrap;font-size:12px;font-weight:900;border-radius:999px;padding:3px 11px;color:#fff;background:var(--sky)}
 .tag.b{background:var(--coral)}
 .stage{position:relative;width:100%;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#cfe3e8;cursor:crosshair;touch-action:manipulation;user-select:none}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
@@ -118,12 +119,30 @@ footer{text-align:center;color:var(--muted);font-size:13px;font-weight:700;margi
 .confetti{position:absolute;top:-12px;width:9px;height:15px;border-radius:3px;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(560px) rotate(720deg);opacity:.15}}
 @media (max-width:720px){
-  .boards{grid-template-columns:1fr;max-width:480px;margin:0 auto}
-  .bar{gap:6px 12px;padding:10px}
+  .wrap{padding:14px 10px 36px}
+  header{padding-top:2px}
+  h1{font-size:30px}
+  .sub{font-size:13.5px;line-height:1.55;margin-top:6px}
+  .rules{gap:6px;margin-top:10px}
+  .rule{font-size:12px;padding:5px 10px}
+  .bar{gap:6px 12px;padding:10px;margin:12px auto}
   .stat{min-width:56px}.stat .v{font-size:21px}
   .bar .btns{width:100%;flex-wrap:nowrap}
-  .bar .btns button{flex:1;justify-content:center;white-space:nowrap;font-size:14px;padding:8px 6px;border-radius:16px;gap:4px}
+  .bar .btns button{flex:1;min-width:0;justify-content:center;white-space:nowrap;font-size:14px;padding:8px 6px;border-radius:16px;gap:4px}
   .bar .btns button svg{width:15px;height:15px}
+  /* 手機直向也左右並排：兩張等寬、用滿寬度、只留小間距 */
+  .boards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:none;margin:0}
+  .board{padding:7px;border-radius:18px;box-shadow:0 5px 0 rgba(10,28,36,.55),var(--shadow)}
+  .board h2{font-size:13px;gap:5px;margin:1px 2px 7px}
+  .tag{font-size:11px;padding:2px 8px}
+  .stage{border-radius:12px}
+  .marker{border-width:3px}
+  .marker::after{width:17px;height:17px;font-size:11px;right:-7px;top:-10px}
+  .hintring{border-width:3px}
+  .msg{font-size:15px;min-height:26px;margin-top:12px}
+  .leveltabs{gap:6px;margin-top:14px}
+  .ltab{font-size:13px;padding:6px 12px}
+  footer{font-size:12.5px}
 }
 @media (prefers-reduced-motion:reduce){
   .stage.shake,.marker,.hintring,.panel,.confetti{animation:none!important}
